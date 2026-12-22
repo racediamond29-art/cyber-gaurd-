@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cyber Guard QR</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; }
+    .card { background: #1e293b; padding: 2rem; border-radius: 16px; text-align: center; width: min(92vw, 360px); }
+    #qr-box { background: #fff; padding: 14px; border-radius: 12px; display: inline-flex; margin: 1rem 0; }
+    input, button { width: 100%; box-sizing: border-box; padding: 0.65rem; border-radius: 8px; margin-top: 0.5rem; font-size: 0.95rem; }
+    button { border: 0; background: #38bdf8; color: #0f172a; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Cyber Guard QR</h1>
+    <div id="qr-box"></div>
+    <input id="url-input" type="url" value="https://racediamond29-art.github.io/cyber-gaurd-/" />
+    <button id="update-btn" type="button">Update QR</button>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>
+    const box = document.getElementById("qr-box");
+    const input = document.getElementById("url-input");
+    const draw = () => {
+      box.innerHTML = "";
+      new QRCode(box, { text: input.value.trim() || "https://racediamond29-art.github.io/cyber-gaurd-/", width: 210, height: 210 });
+    };
+    document.getElementById("update-btn").addEventListener("click", draw);
+    draw();
+  </script>
+</body>
+</html>
